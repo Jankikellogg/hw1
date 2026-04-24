@@ -104,9 +104,7 @@
 -- TODO!
 
 -- Prints a header for the movies output
-.print "Movies"
-.print "======"
-.print ""
+
 
 -- ***TODO!***
 -- The SQL statement for the movies output goes here.
@@ -119,10 +117,7 @@
 -- The Dark Knight Rises  2012           PG-13  Warner Bros.
 
 -- Prints a header for the cast output
-.print ""
-.print "Top Cast"
-.print "========"
-.print ""
+
 
 -- ***TODO!***
 -- The SQL statement for the cast output goes here.
@@ -147,10 +142,7 @@
 -- The Dark Knight Rises  Anne Hathaway         Selina Kyle
 
 -- Prints a header for the agent's list of represented actors
-.print ""
-.print "Represented by agent"
-.print "===================="
-.print ""
+
 
 -- ***TODO!***
 -- The SQL statement for the represented actor(s) output goes here.
@@ -159,3 +151,114 @@
 -- Represented by agent
 -- ====================
 -- Christian Bale
+
+DROP TABLE IF EXISTS studios;
+DROP TABLE IF EXISTS movies;
+DROP TABLE IF EXISTS actors;
+DROP TABLE IF EXISTS agents;
+DROP TABLE IF EXISTS roles;
+
+CREATE TABLE studios (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT
+);
+
+CREATE TABLE movies (
+id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT,
+  year_released INTEGER,
+  rating TEXT,
+  studio_id INTEGER
+);
+
+CREATE TABLE agents (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT
+);
+
+CREATE TABLE actors (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  agent_id INTEGER
+);
+
+
+
+CREATE TABLE roles (
+id INTEGER PRIMARY KEY AUTOINCREMENT, 
+movie_id INTEGER,
+actor_id INTEGER,
+character_name TEXT
+);
+
+INSERT INTO studios (name)
+VALUES ('Warner Bros.');
+
+INSERT INTO movies (title, year_released, rating, studio_id) VALUES
+('Batman Begins', 2005, 'PG-13', 1),
+('The Dark Knight', 2008, 'PG-13', 1),
+('The Dark Knight Rises', 2012, 'PG-13', 1);
+
+INSERT INTO actors (name) VALUES
+('Christian Bale'),
+('Michael Caine'),
+('Liam Neeson'),
+('Katie Holmes'),
+('Gary Oldman'),
+('Heath Ledger'),
+('Aaron Eckhart'),
+('Maggie Gyllenhaal'),
+('Tom Hardy'),
+('Joseph Gordon-Levitt'),
+('Anne Hathaway');
+
+INSERT INTO agents (name)
+VALUES ('Agent One');
+
+UPDATE actors
+SET agent_id = 1
+WHERE name = 'Christian Bale';
+
+INSERT INTO roles (movie_id, actor_id, character_name) VALUES
+(1, 1, 'Bruce Wayne'),
+(1, 2, 'Alfred'),
+(1, 3, 'Ra''s Al Ghul'),
+(1, 4, 'Rachel Dawes'),
+(1, 5, 'Commissioner Gordon'),
+
+(2, 1, 'Bruce Wayne'),
+(2, 6, 'Joker'),
+(2, 7, 'Harvey Dent'),
+(2, 2, 'Alfred'),
+(2, 8, 'Rachel Dawes'),
+
+(3, 1, 'Bruce Wayne'),
+(3, 5, 'Commissioner Gordon'),
+(3, 9, 'Bane'),
+(3, 10, 'John Blake'),
+(3, 11, 'Selina Kyle');
+
+.print "Movies"
+.print "======"
+.print ""
+SELECT movies.title, movies.year_released, movies.rating, studios.name
+FROM movies
+JOIN studios ON movies.studio_id = studios.id;
+
+.print ""
+.print "Top Cast"
+.print "========"
+.print ""
+SELECT movies.title, actors.name, roles.character_name
+FROM roles
+JOIN movies ON roles.movie_id = movies.id
+JOIN actors ON roles.actor_id = actors.id
+ORDER BY movies.id, roles.id;
+
+.print ""
+.print "Represented by agent"
+.print "===================="
+.print ""
+SELECT actors.name
+FROM actors
+JOIN agents ON actors.agent_id = agents.id;
